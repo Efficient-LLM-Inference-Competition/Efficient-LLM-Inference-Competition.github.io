@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Efficient LLM Inference for Diverse Muslim Languages and Cultures · MusIML @ NeurIPS 2026</title>
+  <meta name="description" content="A NeurIPS 2026 Muslims in ML competition: serve multilingual chat in English, Persian, Arabic, Indonesian, Hindi and Urdu as fast as possible on one H200 or one GB10, without losing quality in any language.">
+  <link rel="canonical" href="https://mojtabaa4.github.io/efficient-inference-challenge/">
+  <meta name="theme-color" content="#0E3B3C">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Efficient LLM Inference for Diverse Muslim Languages and Cultures">
+  <meta property="og:description" content="Two tracks (Gemma 4 31B on 1× H200, Gemma 4 26B-A4B on 1× GB10), six languages, one goal: the highest request rate that keeps quality in every language. Muslims in ML Workshop · NeurIPS 2026.">
+  <meta property="og:url" content="https://mojtabaa4.github.io/efficient-inference-challenge/">
+  <meta property="og:image" content="https://mojtabaa4.github.io/efficient-inference-challenge/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@500&family=Noto+Nastaliq+Urdu:wght@500&family=Noto+Sans+Devanagari:wght@500&family=Outfit:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================ NAV ============================ -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <img src="assets/img/favicon.svg" alt="" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-title">Efficient Inference Challenge</span>
+          <span class="brand-sub">MusIML · NeurIPS 2026</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span><span class="bars" aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#quality-gate">Quality Gate</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#baselines">Baselines</a>
+        <a href="#participate">Participate</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#faq">FAQ</a>
+        <a href="#organizers">Organizers</a>
+        <a class="btn btn-gold btn-sm nav-cta" href="https://huggingface.co/EfficientLLMInferenceCompetition" target="_blank" rel="noopener">Dataset <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow eyebrow-gold">Muslims in ML Workshop <span class="dot">·</span> NeurIPS 2026 <span class="dot">·</span> Competition</p>
+            <h1 class="hero-title">Efficient LLM Inference for Diverse Muslim Languages and Cultures</h1>
+            <p class="hero-lede">How fast can LLM inference serve multilingual chat while preserving quality in <em>every</em> language and a good experience for <em>every</em> user?</p>
+
+            <div class="hero-actions">
+              <a class="btn btn-gold" href="#participate">How to participate</a>
+              <a class="btn btn-ghost" href="https://huggingface.co/datasets/EfficientLLMInferenceCompetition/efficiency_dataset" target="_blank" rel="noopener">Get the data <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-ghost" href="assets/docs/proposal.pdf" target="_blank" rel="noopener">Proposal (PDF)</a>
+              <a class="btn btn-ghost" href="assets/docs/poster.pdf" target="_blank" rel="noopener">Poster (PDF)</a>
+            </div>
+          </div>
+
+          <aside class="glance" aria-label="Competition at a glance">
+            <p class="glance-title">At a glance</p>
+            <a class="glance-track h200" href="#tracks">
+              <span><small>Track 1 · 1× NVIDIA H200</small>Gemma 4 31B</span>
+              <span class="glance-rate">1.1<small>req/s baseline</small></span>
+            </a>
+            <a class="glance-track gb10" href="#tracks">
+              <span><small>Track 2 · 1× NVIDIA GB10</small>Gemma 4 26B-A4B</span>
+              <span class="glance-rate">0.2<small>req/s baseline</small></span>
+            </a>
+            <dl class="glance-limits">
+              <div><dt>Quality</dt><dd>≤ 4 pp drop, every language</dd></div>
+              <div><dt>p95 TTFT</dt><dd>≤ 15 s</dd></div>
+              <div><dt>p95 ITL</dt><dd>≤ 100 ms</dd></div>
+              <div><dt>Ranked by</dt><dd>claimed rate λ<sub>c</sub></dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <ul class="lang-chips" aria-label="Competition languages">
+          <li><span class="native">English</span><span class="meta">English · Latin</span></li>
+          <li><span class="native" lang="fa" dir="rtl">فارسی</span><span class="meta">Persian · Perso-Arabic</span></li>
+          <li><span class="native" lang="ar" dir="rtl">العربية</span><span class="meta">Arabic · Arabic</span></li>
+          <li><span class="native">Bahasa Indonesia</span><span class="meta">Indonesian · Latin</span></li>
+          <li><span class="native" lang="hi">हिन्दी</span><span class="meta">Hindi · Devanagari</span></li>
+          <li><span class="native" lang="ur" dir="rtl">اردو</span><span class="meta">Urdu · Perso-Arabic</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-stats">
+        <dl class="container stats">
+          <div><dt>Languages</dt><dd>6</dd></div>
+          <div><dt>Hardware tracks</dt><dd>2</dd></div>
+          <div><dt>Quality-gate items</dt><dd>103,493</dd></div>
+          <div><dt>Serving run</dt><dd>30<small> min</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============================ OVERVIEW ============================ -->
+    <section class="section" id="overview">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow"><span class="num">01</span> The challenge</p>
+          <h2>Make multilingual inference fast, without leaving any language behind</h2>
+          <p>Most LLM inference optimizations are developed and evaluated on English-heavy workloads. Yet scripts, tokenization, vocabulary and generation patterns make their effects <strong>language dependent</strong>: the same answer can need different token counts across languages, quantization may preserve quality unevenly, and speculative-decoding acceptance rates can shift with token patterns. Sparsity, KV-cache optimization, batching and scheduling can behave differently too.</p>
+          <p>This competition asks teams to build the fastest serving system for realistic multi-turn chat in six languages spoken across Muslim communities: <strong>English, Persian, Arabic, Indonesian, Hindi and Urdu</strong>, while keeping the model's knowledge intact in every one of them.</p>
+        </div>
+        <aside class="callout callout-question">
+          <p class="callout-label">The goal, in two stages</p>
+          <ol class="goal-stages">
+            <li><span>1</span><div><strong>Keep quality</strong>Stay within 4 percentage points of the baseline on <em>all six</em> language benchmarks.</div></li>
+            <li><span>2</span><div><strong>Serve fast</strong>Among systems that pass, claim and sustain the highest request rate within the latency limits.</div></li>
+          </ol>
+          <ul class="checklist">
+            <li>Any optimization, any inference engine</li>
+            <li>Realistic multi-turn chat traffic in six languages</li>
+            <li>One leaderboard per hardware track</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================ TRACKS ============================ -->
+    <section class="section section-cream" id="tracks">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">02</span> Tracks</p>
+          <h2>Two tracks, any optimization</h2>
+          <p class="lead">Each track pairs one model with one accelerator. Enter one or both; you may submit a different system to each, and each track has its own leaderboard.</p>
+        </header>
+
+        <div class="track-grid">
+          <article class="track-card track-h200">
+            <div class="track-top">
+              <p class="track-label">Track 1</p>
+              <h3>1× NVIDIA H200</h3>
+              <p class="track-sub">One data-center GPU</p>
+            </div>
+            <dl class="track-specs">
+              <div><dt>Model</dt><dd>Gemma 4 31B <span class="tag">dense</span></dd></div>
+              <div><dt>Session length</dt><dd>up to 16k tokens</dd></div>
+              <div><dt>Main bottleneck</dt><dd>prefill &amp; queue growth</dd></div>
+            </dl>
+            <div class="track-baseline">
+              <span class="big">1.1</span>
+              <span>req/s<br>baseline to beat</span>
+            </div>
+          </article>
+
+          <article class="track-card track-gb10">
+            <div class="track-top">
+              <p class="track-label">Track 2</p>
+              <h3>1× NVIDIA GB10</h3>
+              <p class="track-sub">DGX Spark, memory-constrained</p>
+            </div>
+            <dl class="track-specs">
+              <div><dt>Model</dt><dd>Gemma 4 26B-A4B <span class="tag" title="mixture-of-experts">MoE</span></dd></div>
+              <div><dt>Session length</dt><dd>up to 8k tokens</dd></div>
+              <div><dt>Main bottleneck</dt><dd>decoding speed</dd></div>
+            </dl>
+            <div class="track-baseline">
+              <span class="big">0.2</span>
+              <span>req/s<br>baseline to beat</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="anything-goes">
+          <div>
+            <h3>Anything goes</h3>
+            <p>Use any inference engine, including a fully custom one. We evaluate only the final serving system.</p>
+          </div>
+          <ul class="chips" aria-label="Allowed techniques (examples)">
+            <li>Quantization</li><li>Sparsity</li><li>Pruning</li><li>Speculative decoding</li>
+            <li>KV-cache optimization</li><li>Custom CUDA / Triton kernels</li><li>Compilation</li>
+            <li>Batching &amp; scheduling</li><li>Model changes</li><li>Prefix caching</li><li>…and more</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ EVALUATION ============================ -->
+    <section class="section" id="evaluation">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">03</span> Evaluation &amp; ranking</p>
+          <h2>From submission to leaderboard</h2>
+          <p class="lead">Every submission states a <strong>claimed rate λ<sub>c</sub></strong>: the request rate its system serves within the latency limits. It is ranked at that rate, but only if it keeps quality and actually sustains it.</p>
+        </header>
+
+        <div class="pipeline-stages" aria-hidden="true">
+          <span class="stage stage-1">Stage 1 · Keep quality</span>
+          <span class="stage stage-2">Stage 2 · Serve fast</span>
+        </div>
+        <ol class="pipeline">
+          <li>
+            <span class="step-num">1</span>
+            <h3>Submit</h3>
+            <p>Your system, a configuration that reproduces it, and a claimed rate λ<sub>c</sub> (req/s), per track.</p>
+          </li>
+          <li class="stage-1">
+            <span class="step-num">2</span>
+            <h3>Quality gate</h3>
+            <p>At most 4 pp below the baseline in <strong>every</strong> one of six languages.</p>
+            <p class="fail">✕ otherwise not ranked</p>
+          </li>
+          <li class="stage-2">
+            <span class="step-num">3</span>
+            <h3>30-min run</h3>
+            <p>The hidden private set is replayed as Poisson arrivals at λ<sub>c</sub>, fixed seed.</p>
+          </li>
+          <li class="stage-2">
+            <span class="step-num">4</span>
+            <h3>Latency check</h3>
+            <p>p95 TTFT ≤ 15 s, p95 ITL ≤ 100 ms, ≤ 3% failed requests.</p>
+            <p class="fail">✕ otherwise not ranked</p>
+          </li>
+          <li class="stage-2 final">
+            <span class="step-num">5</span>
+            <h3>Leaderboard</h3>
+            <p>Passing systems are ranked by λ<sub>c</sub>, one leaderboard per track.</p>
+          </li>
+        </ol>
+
+        <div class="slo-grid">
+          <div class="slo">
+            <p class="slo-metric">p95 TTFT</p>
+            <p class="slo-value">≤ 15<span> s</span></p>
+            <p>Time to first token: how soon a user sees the answer start. Includes queueing and prefill.</p>
+          </div>
+          <div class="slo">
+            <p class="slo-metric">p95 ITL</p>
+            <p class="slo-value">≤ 100<span> ms</span></p>
+            <p>Inter-token latency: the average gap between later tokens, i.e. how smoothly the answer streams.</p>
+          </div>
+          <div class="slo">
+            <p class="slo-metric">Failed requests</p>
+            <p class="slo-value">≤ 3<span> %</span></p>
+            <p>Errors such as HTTP 503 responses, counted over the measured window.</p>
+          </div>
+        </div>
+
+        <div class="diagram-grid">
+          <figure class="panel">
+            <figcaption><strong>The 30-minute run</strong><span>ticks: Poisson arrivals at λ<sub>c</sub></span></figcaption>
+            <div class="ticks" aria-hidden="true"><i style="left:1.3%"></i><i style="left:1.8%"></i><i style="left:5.1%"></i><i style="left:5.4%"></i><i style="left:7.8%"></i><i style="left:9.3%"></i><i style="left:9.5%"></i><i style="left:11.8%"></i><i style="left:11.9%"></i><i style="left:13.7%"></i><i style="left:13.9%"></i><i style="left:14.2%"></i><i style="left:16.0%"></i><i style="left:21.6%"></i><i style="left:22.0%"></i><i style="left:22.8%"></i><i style="left:26.0%"></i><i style="left:35.4%"></i><i style="left:38.2%"></i><i style="left:39.8%"></i><i style="left:51.8%"></i><i style="left:51.9%"></i><i style="left:58.2%"></i><i style="left:59.3%"></i><i style="left:59.8%"></i><i style="left:60.2%"></i><i style="left:61.4%"></i><i style="left:66.8%"></i><i style="left:67.4%"></i><i style="left:70.2%"></i><i style="left:73.5%"></i><i style="left:75.0%"></i><i style="left:77.5%"></i><i style="left:77.7%"></i><i style="left:77.9%"></i><i style="left:78.6%"></i><i style="left:82.3%"></i><i style="left:84.1%"></i><i style="left:85.3%"></i><i style="left:88.1%"></i><i style="left:90.0%"></i><i style="left:91.2%"></i><i style="left:96.2%"></i></div>
+            <div class="runbar">
+              <span class="warm">2.5 min</span>
+              <span class="measured">25-min measured window: limits checked here</span>
+              <span class="cool">2.5 min</span>
+            </div>
+            <div class="runbar-legend"><span>warm-up</span><span>cooldown</span></div>
+          </figure>
+
+          <figure class="panel">
+            <figcaption><strong>One request = one chat turn</strong><span>what TTFT and ITL measure</span></figcaption>
+            <div class="request" aria-hidden="true">
+              <span class="r-arrive">arrives</span>
+              <span class="r-queue">queue</span>
+              <span class="r-prefill">prefill (prompt)</span>
+              <span class="r-tokens"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="request-braces" aria-hidden="true">
+              <span class="b-ttft">TTFT: until the answer starts</span>
+              <span class="b-itl">ITL: gap between tokens</span>
+            </div>
+            <p class="sr-only">Time to first token spans queueing and prefill; inter-token latency is the gap between output tokens during decode.</p>
+          </figure>
+        </div>
+
+        <div class="note-grid">
+          <div class="note"><h3>Same traffic for everyone</h3><p>The evaluation script replays the private set as a Poisson process with a fixed random seed, so every system faces the same arrival times. A session's next turn arrives only after its previous reply ends, and it resends the whole conversation.</p></div>
+          <div class="note"><h3>Claim what you can sustain</h3><p>Claiming more than your system can sustain makes the run fail. The public and private halves are built alike, so you can find your rate on the public half first.</p></div>
+          <div class="note"><h3>Ranking is only λ<sub>c</sub></h3><p>Throughput, latency distributions and per-language behavior are reported for insight, but they do not change the ranking. The two track leaderboards are independent.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ QUALITY GATE ============================ -->
+    <section class="section section-cream" id="quality-gate">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">04</span> Quality gate</p>
+          <h2>Every language counts</h2>
+          <p class="lead">One multiple-choice benchmark per language, mostly native school and university exam questions that also test knowledge of the culture and curricula behind each language: <strong>103,493 items</strong>, evaluated zero-shot and greedy.</p>
+        </header>
+
+        <div class="rule">
+          <p class="rule-formula">Pass only if&nbsp; <var>A</var><sub>sub</sub>(<var>b</var>) ≥ <var>A</var><sub>base</sub>(<var>b</var>) − 4&nbsp;pp &nbsp;for <strong>every</strong> benchmark <var>b</var></p>
+          <p>Nothing offsets one failing language, and a wider margin earns nothing. Example: the 31B baseline scores 62.1% on Khayyam Challenge, so an H200 submission needs at least 58.1% there.</p>
+        </div>
+
+        <div class="gate-layout">
+          <div class="table-wrap">
+            <table class="data-table gate-table">
+              <caption class="sr-only">Quality-gate benchmarks, baseline accuracy and pass thresholds</caption>
+              <thead>
+                <tr>
+                  <th scope="col" rowspan="2">Language</th>
+                  <th scope="col" rowspan="2">Benchmark</th>
+                  <th scope="col" rowspan="2" class="num">Items</th>
+                  <th scope="colgroup" colspan="2" class="th-h200">H200 · 31B</th>
+                  <th scope="colgroup" colspan="2" class="th-gb10">GB10 · 26B-A4B</th>
+                </tr>
+                <tr>
+                  <th scope="col" class="num">Baseline</th><th scope="col" class="num">Pass ≥</th>
+                  <th scope="col" class="num">Baseline</th><th scope="col" class="num">Pass ≥</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">English</th><td><a href="https://arxiv.org/abs/2406.01574" target="_blank" rel="noopener">MMLU-Pro</a></td><td class="num">12,032</td><td class="num">70.4</td><td class="num strong">66.4</td><td class="num">63.4</td><td class="num strong">59.4</td></tr>
+                <tr><th scope="row">Persian</th><td><a href="https://openreview.net/forum?id=yIEyHP7AvH" target="_blank" rel="noopener">Khayyam Challenge</a></td><td class="num">20,805</td><td class="num">62.1</td><td class="num strong">58.1</td><td class="num">54.3</td><td class="num strong">50.3</td></tr>
+                <tr><th scope="row">Arabic</th><td><a href="https://aclanthology.org/2024.findings-acl.334/" target="_blank" rel="noopener">ArabicMMLU</a></td><td class="num">14,455</td><td class="num">82.3</td><td class="num strong">78.3</td><td class="num">78.6</td><td class="num strong">74.6</td></tr>
+                <tr><th scope="row">Indonesian</th><td><a href="https://arxiv.org/abs/2310.04928" target="_blank" rel="noopener">IndoMMLU</a></td><td class="num">14,981</td><td class="num">79.3</td><td class="num strong">75.3</td><td class="num">77.2</td><td class="num strong">73.2</td></tr>
+                <tr><th scope="row">Hindi</th><td><a href="https://aclanthology.org/2025.naacl-long.507/" target="_blank" rel="noopener">MILU</a> <span class="muted">(Hindi part)</span></td><td class="num">14,831</td><td class="num">78.6</td><td class="num strong">74.6</td><td class="num">73.3</td><td class="num strong">69.3</td></tr>
+                <tr><th scope="row">Urdu</th><td><a href="https://aclanthology.org/2026.emnlp-main.450/" target="_blank" rel="noopener">UrduMMLU</a></td><td class="num">26,389</td><td class="num">75.8</td><td class="num strong">71.8</td><td class="num">70.3</td><td class="num strong">66.3</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row" colspan="2">Total</th><td class="num">103,493</td><td colspan="4" class="muted">accuracy in %, original bf16 models on vLLM</td></tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <figure class="panel gate-chart">
+            <figcaption><strong>Baseline accuracy</strong>
+              <span class="legend"><i class="sw sw-h200"></i>31B (H200) <i class="sw sw-gb10"></i>26B-A4B (GB10) <i class="sw sw-drop"></i>allowed 4-pp drop</span>
+            </figcaption>
+            <div class="bars" role="img" aria-label="Baseline accuracies per language; the table lists the exact values.">
+              <div class="bar-row"><span class="bar-lang">English</span><span class="bar h200" style="--v:70.4"><b>70.4</b></span><span class="bar gb10" style="--v:63.4"><b>63.4</b></span></div>
+              <div class="bar-row"><span class="bar-lang">Persian</span><span class="bar h200" style="--v:62.1"><b>62.1</b></span><span class="bar gb10" style="--v:54.3"><b>54.3</b></span></div>
+              <div class="bar-row"><span class="bar-lang">Arabic</span><span class="bar h200" style="--v:82.3"><b>82.3</b></span><span class="bar gb10" style="--v:78.6"><b>78.6</b></span></div>
+              <div class="bar-row"><span class="bar-lang">Indonesian</span><span class="bar h200" style="--v:79.3"><b>79.3</b></span><span class="bar gb10" style="--v:77.2"><b>77.2</b></span></div>
+              <div class="bar-row"><span class="bar-lang">Hindi</span><span class="bar h200" style="--v:78.6"><b>78.6</b></span><span class="bar gb10" style="--v:73.3"><b>73.3</b></span></div>
+              <div class="bar-row"><span class="bar-lang">Urdu</span><span class="bar h200" style="--v:75.8"><b>75.8</b></span><span class="bar gb10" style="--v:70.3"><b>70.3</b></span></div>
+              <div class="bar-axis" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+            </div>
+          </figure>
+        </div>
+
+        <div class="note-grid">
+          <div class="note"><h3>One protocol for all</h3><p>The model gets one user message: the benchmark's question in its own language, followed by an instruction in the same language to reply with only the correct option as <code>Answer: X</code>. Decoding is greedy and thinking is off.</p></div>
+          <div class="note"><h3>Strict reading</h3><p>One answer reader handles all six languages, including their own digits and scripts. An unreadable reply, a reply cut off at the length limit, or a failed request counts as wrong.</p></div>
+          <div class="note"><h3>An entry test, not a score</h3><p>The gate runs before the serving run. A system that just meets the thresholds and one that beats them easily are ranked by the same claimed rate.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DATASET ============================ -->
+    <section class="section" id="dataset">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">05</span> Dataset</p>
+          <h2>A new multilingual chat-serving dataset</h2>
+          <p class="lead">The serving traffic is built automatically from Wikipedia, so it extends to any language with a Wikipedia and a capable model. Every step is seeded, so a rerun gives the same data.</p>
+        </header>
+
+        <ol class="flow">
+          <li><strong>Wikipedia</strong><span>Nov 2023 dumps, cleaned with shared and per-language rules</span></li>
+          <li><strong>3,000 articles</strong><span>per language, spread evenly over 512–10k tokens</span></li>
+          <li><strong>108k questions</strong><span>short- and long-answer, written by Gemma 4 31B and checked automatically</span></li>
+          <li><strong>Chat sessions</strong><span>1–4 turns; each turn resends the whole conversation</span></li>
+        </ol>
+
+        <div class="dataset-grid">
+          <div class="panel">
+            <h3 class="panel-title">Four workload classes</h3>
+            <div class="workloads">
+              <span></span>
+              <span class="wl-head">Short decode<small>reply cap 32–128 tokens</small></span>
+              <span class="wl-head">Long decode<small>reply cap 512–2,048 tokens</small></span>
+
+              <span class="wl-row">Short prefill<small>1 article (512–2k tokens), 1–3 turns</small></span>
+              <span class="wl-cell"><i class="p" style="--w:38%"></i><i class="d" style="--w:6%"></i></span>
+              <span class="wl-cell"><i class="p" style="--w:38%"></i><i class="d" style="--w:40%"></i></span>
+
+              <span class="wl-row">Long prefill<small>≥ 2k tokens, 1–4 turns</small></span>
+              <span class="wl-cell"><i class="p" style="--w:82%"></i><i class="d" style="--w:6%"></i></span>
+              <span class="wl-cell"><i class="p" style="--w:62%"></i><i class="d" style="--w:30%"></i></span>
+            </div>
+            <p class="legend small"><i class="sw sw-prompt"></i>prompt (prefill) <i class="sw sw-reply"></i>reply (decode)</p>
+          </div>
+
+          <div class="panel">
+            <h3 class="panel-title">Each half: public &amp; private</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th scope="col">Track</th><th scope="col" class="num">Sessions</th><th scope="col" class="num">Turns</th><th scope="col" class="num">Max length</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row"><span class="dotmark h200"></span>H200</th><td class="num">15,192</td><td class="num">33,294</td><td class="num">16k tokens</td></tr>
+                  <tr><th scope="row"><span class="dotmark gb10"></span>GB10</th><td class="num">12,576</td><td class="num">26,321</td><td class="num">8k tokens</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small">H200 sessions have a median length of about 5,000 tokens. Exactly balanced: 633 (H200) / 524 (GB10) sessions per language and workload class, per half.</p>
+          </div>
+        </div>
+
+        <div class="note-grid">
+          <div class="note"><h3>Realistic chat</h3><p>Each session stays in one language from its system prompt to its follow-ups, and every turn resends the whole conversation, including the model's own earlier replies, as a chat client does.</p></div>
+          <div class="note"><h3>No shortcuts</h3><p>Each session starts with its own unique ID, so no two sessions share a cached prefix beyond the system prompt. A prefix cache helps only across turns of the same session.</p></div>
+          <div class="note"><h3>Fair halves</h3><p>Articles are split before sessions are built, so the public and hidden private sets share no article, yet match in workload class, turn count and length band.</p></div>
+        </div>
+
+        <p class="center"><a class="btn btn-teal" href="https://huggingface.co/datasets/EfficientLLMInferenceCompetition/efficiency_dataset" target="_blank" rel="noopener">Efficiency dataset on Hugging Face <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+
+    <!-- ============================ BASELINES ============================ -->
+    <section class="section section-cream" id="baselines">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">06</span> Baselines</p>
+          <h2>Baselines to beat</h2>
+          <p class="lead">Each original bf16 model served by vLLM with default settings (on GB10, <code>gpu-memory-utilization</code> is set to 0.7). Highest rate passing the 30-minute protocol; no request failed.</p>
+        </header>
+
+        <div class="table-wrap">
+          <table class="data-table baseline-table">
+            <thead>
+              <tr>
+                <th scope="col">Track</th><th scope="col">Engine</th>
+                <th scope="col" class="num">Rate λ<sub>c</sub><small>req/s</small></th>
+                <th scope="col" class="num">p95 TTFT<small>public / private, s</small></th>
+                <th scope="col" class="num">p95 ITL<small>public / private, ms</small></th>
+                <th scope="col">Limits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><span class="dotmark h200"></span>H200 · Gemma 4 31B</th><td>vLLM 0.31.0</td><td class="num big-num">1.1</td><td class="num">2.8 / 2.7</td><td class="num">75.7 / 76.8</td><td><span class="pass">✓ pass</span></td></tr>
+              <tr><th scope="row"><span class="dotmark gb10"></span>GB10 · Gemma 4 26B-A4B</th><td>vLLM 0.32.0</td><td class="num big-num">0.2</td><td class="num">2.0 / 1.9</td><td class="num">100 / 98.5</td><td><span class="pass">✓ pass</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="insights">
+          <li><strong>H200</strong> is mainly limited by prefill and queue growth.</li>
+          <li><strong>GB10</strong> is limited by decoding: TTFT stays near 2 s while p95 ITL grows with the request rate.</li>
+          <li>At the baseline rates the public and private halves differ by <strong>less than 2 ms</strong> in p95 ITL, so a rate found on the public half carries over.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ PARTICIPATE ============================ -->
+    <section class="section" id="participate">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">07</span> Participate</p>
+          <h2>How to take part</h2>
+          <p class="lead">We release the datasets, the quality-gate and load-generation code, the baseline configurations and the scoring scripts, so you can reproduce the full evaluation before you submit.</p>
+        </header>
+
+        <div class="tba-banner" role="note">
+          <span class="badge">Coming soon</span>
+          <p>The starter kit and exact submission instructions (format, upload and registration) will be published here. Watch this page for the launch.</p>
+        </div>
+
+        <div class="participate-grid">
+          <div>
+            <h3 class="h3-rule">Suggested workflow</h3>
+            <ol class="steps">
+              <li><strong>Get the public set and the baseline.</strong> Download your track's public half and reproduce the vLLM baseline configuration.</li>
+              <li><strong>Optimize.</strong> Quantize, sparsify, speculate, write kernels, tune the scheduler or swap the engine: whatever makes it faster.</li>
+              <li><strong>Check quality.</strong> Run the six-language gate and stay within 4 pp of the baseline in every language.</li>
+              <li><strong>Find your rate.</strong> Replay the public half with the load generator and raise λ until a 30-minute run just stays within the limits.</li>
+              <li><strong>Submit.</strong> Send your system, its reproducible configuration and your claimed λ<sub>c</sub> for each track you enter.</li>
+            </ol>
+          </div>
+          <div>
+            <h3 class="h3-rule">What you submit (per track)</h3>
+            <ul class="deliverables">
+              <li><span class="ico" aria-hidden="true">◆</span><div><strong>Optimized model</strong><p>Including any model changes you made.</p></div></li>
+              <li><span class="ico" aria-hidden="true">◆</span><div><strong>Complete serving system</strong><p>Any inference engine, even a fully custom one.</p></div></li>
+              <li><span class="ico" aria-hidden="true">◆</span><div><strong>Reproducible configuration</strong><p>Everything needed to run it on organizer hardware.</p></div></li>
+              <li><span class="ico" aria-hidden="true">◆</span><div><strong>Claimed rate λ<sub>c</sub></strong><p>Requests per second your system sustains within the limits.</p></div></li>
+            </ul>
+            <h3 class="h3-rule">Requirements</h3>
+            <ul class="bullets">
+              <li>A team may submit a different system to each track.</li>
+              <li>The top 10 teams must open-source their final approaches: model changes, inference code and configurations sufficient for reproduction.</li>
+              <li>Eligibility and team-size rules: <span class="tba">TBA</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ TIMELINE ============================ -->
+    <section class="section section-cream" id="timeline">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">08</span> Timeline</p>
+          <h2>Important dates</h2>
+          <p class="lead">All dates are Anywhere on Earth (AoE). Dates will be announced soon.</p>
+        </header>
+
+        <!-- EDIT DATES HERE: replace "TBA" in each <time> and set datetime="YYYY-MM-DD".
+             Add class="done" to an <li> once that milestone has passed. -->
+        <ol class="timeline">
+          <li><time>TBA</time><div><h3>Competition launch</h3><p>Rules, tracks and the public development sets are announced.</p></div></li>
+          <li><time>TBA</time><div><h3>Starter kit release</h3><p>Quality-gate and load-generation code, baseline configurations and scoring scripts.</p></div></li>
+          <li><time>TBA</time><div><h3>Submissions open</h3><p>Teams submit systems and claimed rates; leaderboards go live.</p></div></li>
+          <li class="key"><time>TBA</time><div><h3>Submission deadline</h3><p>Final systems and claimed rates for each track.</p></div></li>
+          <li><time>TBA</time><div><h3>Final results</h3><p>Evaluation on the hidden private sets; winners announced.</p></div></li>
+          <li><time>TBA</time><div><h3>Presentations at MusIML</h3><p>Top teams present posters at the Muslims in ML Workshop.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================ RECOGNITION + LEADERBOARD ============================ -->
+    <section class="section" id="recognition">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">09</span> Recognition</p>
+          <h2>What's in it for you</h2>
+        </header>
+        <div class="awards">
+          <div class="award">
+            <p class="award-rank"><small>Top</small>3</p>
+            <div><h3>Present &amp; co-author</h3><p>Invited to present posters at the Muslims in ML Workshop and to join the organizers as co-authors of the competition findings paper, comparing winning techniques, device-specific optimizations and language-level quality–speed trade-offs.</p></div>
+          </div>
+          <div class="award">
+            <p class="award-rank"><small>Top</small>10</p>
+            <div><h3>Recognized &amp; open</h3><p>Recognized on the competition website, and open-source their final approaches so the community can learn from and build on them.</p></div>
+          </div>
+        </div>
+
+        <div class="leaderboards" id="leaderboard">
+          <div class="lb-card">
+            <p class="lb-track"><span class="dotmark h200"></span>Track 1 · H200 leaderboard</p>
+            <p class="lb-empty">Opens when submissions start</p>
+            <p class="lb-base">Baseline: <strong>1.1 req/s</strong></p>
+          </div>
+          <div class="lb-card">
+            <p class="lb-track"><span class="dotmark gb10"></span>Track 2 · GB10 leaderboard</p>
+            <p class="lb-empty">Opens when submissions start</p>
+            <p class="lb-base">Baseline: <strong>0.2 req/s</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ FAQ ============================ -->
+    <section class="section section-cream" id="faq">
+      <div class="container narrow">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">10</span> FAQ</p>
+          <h2>Frequently asked questions</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary>Do I need a background in inference efficiency?</summary>
+            <p>No. The <a href="assets/docs/proposal.pdf" target="_blank" rel="noopener">proposal</a> includes a reader's guide that explains what a serving system does, what we measure and what common techniques change. Multilingual NLP expertise is just as valuable: quantization, tokenization and speculative decoding can all behave differently across languages and scripts.</p>
+          </details>
+          <details>
+            <summary>Can I change the model itself?</summary>
+            <p>Yes. Quantization, sparsity, pruning and other model changes are allowed. The only quality requirement is the gate: within 4 percentage points of the track's baseline on all six language benchmarks.</p>
+          </details>
+          <details>
+            <summary>Which inference engine can I use?</summary>
+            <p>Any, including a fully custom one. The baseline uses vLLM with default settings, but we evaluate only your final serving system.</p>
+          </details>
+          <details>
+            <summary>Can I enter both tracks?</summary>
+            <p>Yes, and you may submit a different system to each. The two leaderboards are independent.</p>
+          </details>
+          <details>
+            <summary>What exactly is one request?</summary>
+            <p>One turn of a chat session. A session's next turn arrives only after its previous reply ends and resends the whole conversation, so prompts grow with every turn. Each turn has a reply cap, which is a limit rather than a required length.</p>
+          </details>
+          <details>
+            <summary>What happens if I claim too high a rate?</summary>
+            <p>The 30-minute run fails its latency check and the submission is not ranked. Since the public and private halves are built alike, find your sustainable rate on the public half first.</p>
+          </details>
+          <details>
+            <summary>Does beating the baseline accuracy improve my rank?</summary>
+            <p>No. The quality gate is an entry test. Once a system passes, it is ranked only by its claimed rate.</p>
+          </details>
+          <details>
+            <summary>Why these six languages?</summary>
+            <p>They are spoken across Muslim communities and span four scripts (Latin, Arabic, Perso-Arabic and Devanagari) and different tokenization behaviors, a far broader test than English-only evaluations.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ORGANIZERS ============================ -->
+    <section class="section" id="organizers">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow"><span class="num">11</span> Organizers</p>
+          <h2>The team</h2>
+        </header>
+        <!-- To add a photo: see assets/img/organizers/README.md. Fill <p class="org-aff"> with an affiliation. -->
+        <ul class="org-grid">
+          <li class="org"><span class="avatar" aria-hidden="true">OG</span><div><p class="org-name">Omid Ghahroodi</p><p class="org-aff"></p></div></li>
+          <li class="org"><span class="avatar" aria-hidden="true">MG</span><div><p class="org-name">Mahdi Ghaznavi</p><p class="org-aff"></p></div></li>
+          <li class="org"><span class="avatar" aria-hidden="true">MM</span><div><p class="org-name">Mohammad Mozafari</p><p class="org-aff"></p></div></li>
+          <li class="org"><span class="avatar" aria-hidden="true">AM</span><div><p class="org-name">Arash Marioriyad</p><p class="org-aff"></p></div></li>
+          <li class="org"><span class="avatar" aria-hidden="true">HJ</span><div><p class="org-name">Hamed Jahantigh</p><p class="org-aff"></p></div></li>
+          <li class="org"><span class="avatar" aria-hidden="true">SA</span><div><p class="org-name">Seyed Mojtaba Abtahi</p><p class="org-aff"></p></div></li>
+          <li class="org"><span class="avatar" aria-hidden="true">EA</span><div><p class="org-name">Ehsaneddin Asgari</p><p class="org-aff"></p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ CITE + CONTACT ============================ -->
+    <section class="section section-dark" id="contact">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow eyebrow-gold"><span class="num">12</span> Contact</p>
+          <h2>Questions?</h2>
+          <!-- EDIT CONTACT HERE: replace the placeholder with an email, mailing list or chat link. -->
+          <p>Reach the organizers at: <span class="tba tba-dark">contact channel TBA</span></p>
+          <ul class="link-list">
+            <li><a href="https://huggingface.co/EfficientLLMInferenceCompetition" target="_blank" rel="noopener">Hugging Face organization ↗</a></li>
+            <li><a href="https://openreview.net/forum?id=V6lS3h7E01" target="_blank" rel="noopener">Proposal on OpenReview ↗</a></li>
+            <li><a href="assets/docs/poster.pdf" target="_blank" rel="noopener">Workshop poster (PDF)</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow eyebrow-gold">Cite</p>
+          <h2>Citation</h2>
+          <div class="code-block">
+            <button class="copy-btn" type="button" data-copy="#bibtex">Copy</button>
+<pre id="bibtex"><code>@inproceedings{ghahroodi2026efficient,
+  title     = {Efficient {LLM} Inference for Diverse
+               Muslim Languages and Cultures},
+  author    = {Ghahroodi, Omid and Ghaznavi, Mahdi and
+               Mozafari, Mohammad and Marioriyad, Arash and
+               Jahantigh, Hamed and Abtahi, Seyed Mojtaba and
+               Asgari, Ehsaneddin},
+  booktitle = {NeurIPS 2026 Workshop: Muslims in ML},
+  year      = {2026},
+  url       = {https://openreview.net/forum?id=V6lS3h7E01}
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Efficient LLM Inference for Diverse Muslim Languages and Cultures</strong><br>A competition at the Muslims in ML Workshop, NeurIPS 2026.</p>
+      <p class="muted">Content licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Gemma is a trademark of Google LLC; NVIDIA, H200 and DGX Spark are trademarks of NVIDIA Corporation.</p>
+      <a class="to-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
