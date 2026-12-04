@@ -2,7 +2,7 @@
 
 Website for the competition at the **Muslims in ML Workshop, NeurIPS 2026**.
 
-**Live site:** https://mojtabaa4.github.io/efficient-inference-challenge/
+**Live site:** https://efficient-llm-inference-competition.github.io/
 
 Teams build the fastest serving system for multilingual chat in English, Persian, Arabic,
 Indonesian, Hindi and Urdu, on two tracks:
